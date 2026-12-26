@@ -1,0 +1,842 @@
+:root {
+    --cream: #fffaf0;
+    --pink: #f8dce5;
+    --blue: #dcecf8;
+    --yellow: #fff0b8;
+    --green: #dcebdc;
+    --purple: #e9def7;
+    --coral: #f8d5c8;
+    --dark: #39333b;
+    --muted: #77717a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: "DM Sans", sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 20px;
+    background:
+        radial-gradient(circle at 15% 20%, #f8dce5 0, transparent 25%),
+        radial-gradient(circle at 85% 25%, #dcecf8 0, transparent 25%),
+        radial-gradient(circle at 75% 85%, #fff0b8 0, transparent 25%),
+        var(--cream);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 750px;
+    position: relative;
+    z-index: 2;
+}
+
+.top-label,
+.small-label {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 800;
+    color: var(--muted);
+}
+
+.hero-star {
+    font-size: 48px;
+    color: #e5a94c;
+    margin: 25px 0 5px;
+    animation: sparkle 2s infinite ease-in-out;
+}
+
+.hero h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(65px, 12vw, 115px);
+    line-height: 1.05;
+    letter-spacing: -4px;
+}
+
+.hero h1 span,
+.section-heading h2 span,
+.reminder-content h2 span,
+.gift-content h2 span,
+.final-content h1 span {
+    color: #e68da7;
+}
+
+.hero-description {
+    max-width: 490px;
+    margin: 25px auto;
+    line-height: 1.9;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.birthday-tag {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 30px;
+    background: white;
+    box-shadow: 0 6px 20px #0000000b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 10px 0 25px;
+}
+
+.main-button {
+    border: none;
+    background: var(--dark);
+    color: white;
+    padding: 16px 26px;
+    border-radius: 40px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #39333b30;
+}
+
+.main-button span {
+    margin-left: 12px;
+}
+
+.hero-bottom {
+    margin-top: 65px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--muted);
+}
+
+.floating-decor {
+    position: absolute;
+    font-size: 35px;
+    opacity: 0.55;
+    animation: float 5s ease-in-out infinite;
+}
+
+.decor-one {
+    top: 15%;
+    left: 10%;
+    color: #e68da7;
+}
+
+.decor-two {
+    top: 25%;
+    right: 12%;
+    color: #d4a34c;
+    animation-delay: 1s;
+}
+
+.decor-three {
+    bottom: 17%;
+    left: 15%;
+    color: #9dbbd8;
+    animation-delay: 2s;
+}
+
+.decor-four {
+    bottom: 20%;
+    right: 10%;
+    color: #9ab99b;
+    animation-delay: 1.5s;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+    padding: 110px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(35px, 6vw, 55px);
+    margin: 14px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* FLIP CARDS */
+
+.cards-section {
+    background: #fffdf8;
+}
+
+.cards-grid {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.flip-card {
+    height: 260px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.flip-card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(.2,.7,.2,1);
+}
+
+.flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+}
+
+.card-pink {
+    background: var(--pink);
+}
+
+.card-blue {
+    background: var(--blue);
+}
+
+.card-yellow {
+    background: var(--yellow);
+}
+
+.card-green {
+    background: var(--green);
+}
+
+.card-purple {
+    background: var(--purple);
+}
+
+.card-coral {
+    background: var(--coral);
+}
+
+.card-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.card-front h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 35px;
+}
+
+.card-front p {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    margin-top: 5px;
+}
+
+.tap-text {
+    font-size: 10px;
+    margin-top: 20px;
+    opacity: 0.65;
+}
+
+.card-back h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.card-back p {
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 220px;
+}
+
+/* REMINDER */
+
+.reminder-section {
+    padding: 115px 20px;
+    background: var(--yellow);
+    text-align: center;
+}
+
+.reminder-content {
+    max-width: 650px;
+    margin: auto;
+}
+
+.reminder-content h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(38px, 7vw, 62px);
+    line-height: 1.2;
+    margin: 22px 0;
+}
+
+.reminder-content p {
+    color: #6f665b;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.reminder-decoration {
+    font-size: 30px;
+    margin-top: 30px;
+    color: #d39a43;
+}
+
+/* SCRAPBOOK */
+
+.scrapbook-section {
+    background: #fffdf8;
+}
+
+.scrapbook {
+    max-width: 850px;
+    margin: auto;
+    min-height: 440px;
+    padding: 45px 25px;
+    border: 2px dashed #e8d9c8;
+    border-radius: 25px;
+    background:
+        radial-gradient(circle at 10% 15%, #f8dce5 0, transparent 18%),
+        radial-gradient(circle at 90% 80%, #dcecf8 0, transparent 20%),
+        #fffaf0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    position: relative;
+}
+
+.sticker {
+    width: 135px;
+    min-height: 125px;
+    border-radius: 18px;
+    padding: 16px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 7px 18px #00000010;
+    transition: transform 0.3s;
+}
+
+.sticker:hover {
+    transform: translateY(-8px) rotate(0deg) !important;
+}
+
+.sticker span {
+    font-size: 37px;
+}
+
+.sticker p {
+    font-size: 11px;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+.sticker-cat {
+    background: var(--pink);
+    transform: rotate(-7deg);
+}
+
+.sticker-flower {
+    background: var(--green);
+    transform: rotate(5deg);
+}
+
+.sticker-sun {
+    background: var(--yellow);
+    transform: rotate(-4deg);
+}
+
+.sticker-bow {
+    background: var(--purple);
+    transform: rotate(7deg);
+}
+
+.sticker-star {
+    background: var(--blue);
+    transform: rotate(4deg);
+}
+
+.sticker-rainbow {
+    background: var(--coral);
+    transform: rotate(-5deg);
+}
+
+.sticker-teddy {
+    background: #f5e4ce;
+    transform: rotate(6deg);
+}
+
+.sticker-heart {
+    background: #f8dce5;
+    transform: rotate(-3deg);
+}
+
+.scrapbook-note {
+    width: 230px;
+    padding: 22px;
+    background: white;
+    box-shadow: 0 7px 18px #00000010;
+    transform: rotate(-2deg);
+    text-align: center;
+}
+
+.scrapbook-note span {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #d77f99;
+}
+
+.scrapbook-note p {
+    font-family: "Playfair Display", serif;
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 13px 0;
+}
+
+.scrapbook-note strong {
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* GIFT */
+
+.gift-section {
+    padding: 110px 20px;
+    text-align: center;
+    background: var(--blue);
+}
+
+.gift-content h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(38px, 6vw, 55px);
+    margin: 15px 0;
+}
+
+.gift-content > p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.gift-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 35px auto 0;
+    border: none;
+    background: transparent;
+}
+
+.gift-box {
+    font-size: 100px;
+    display: inline-block;
+    transition: transform 0.3s;
+    filter: drop-shadow(0 10px 5px #00000015);
+}
+
+.gift-button:hover .gift-box {
+    transform: scale(1.12) rotate(-8deg);
+}
+
+.gift-instruction {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-top: 12px;
+}
+
+.gift-message {
+    display: none;
+    max-width: 430px;
+    margin: 35px auto 0;
+    padding: 30px;
+    background: white;
+    border-radius: 20px;
+    animation: appear 0.5s ease;
+}
+
+.gift-message.show {
+    display: block;
+}
+
+.gift-message > span {
+    font-size: 40px;
+}
+
+.gift-message h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+.gift-message p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* LETTER */
+
+.letter-section {
+    padding: 110px 20px;
+    text-align: center;
+    background: var(--cream);
+}
+
+.envelope-area {
+    margin: 50px auto 30px;
+}
+
+.envelope {
+    width: 210px;
+    height: 140px;
+    background: #e9a7b9;
+    margin: auto;
+    position: relative;
+    cursor: pointer;
+    border-radius: 5px;
+    box-shadow: 0 12px 25px #00000015;
+    transition: transform 0.3s;
+}
+
+.envelope:hover {
+    transform: translateY(-5px);
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #e9a7b9;
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 35px;
+    font-size: 35px;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #d985a0;
+    clip-path: polygon(0 0, 50% 65%, 100% 0);
+    transform-origin: top;
+    transition: transform 0.6s;
+    z-index: 4;
+}
+
+.envelope-letter {
+    position: absolute;
+    width: 180px;
+    height: 115px;
+    background: white;
+    top: 10px;
+    left: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #d77f99;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    transition: transform 0.6s;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .envelope-letter {
+    transform: translateY(-85px);
+}
+
+.envelope-hint {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-top: 25px;
+}
+
+.letter-message {
+    display: none;
+    max-width: 600px;
+    margin: 55px auto 0;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px #0000000a;
+    text-align: left;
+    animation: appear 0.6s ease;
+}
+
+.letter-message.show {
+    display: block;
+}
+
+.letter-heart {
+    color: #e68da7;
+    font-size: 35px;
+}
+
+.letter-message h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.letter-message p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 17px;
+}
+
+.letter-message strong {
+    color: #d77f99;
+    font-size: 13px;
+}
+
+/* FINAL */
+
+.final-section {
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 20px;
+    background:
+        radial-gradient(circle at 15% 20%, #f8dce5 0, transparent 25%),
+        radial-gradient(circle at 85% 20%, #dcecf8 0, transparent 25%),
+        radial-gradient(circle at 75% 90%, #fff0b8 0, transparent 25%),
+        var(--cream);
+}
+
+.final-content {
+    max-width: 650px;
+}
+
+.final-sparkles {
+    font-size: 35px;
+    color: #d4a34c;
+    margin-bottom: 20px;
+}
+
+.final-content h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(60px, 11vw, 105px);
+    line-height: 1;
+    letter-spacing: -3px;
+    margin: 25px 0;
+}
+
+.final-content > p {
+    max-width: 430px;
+    margin: auto;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.final-hearts {
+    color: #e68da7;
+    font-size: 30px;
+    margin: 25px 0;
+}
+
+.final-footer {
+    margin-top: 60px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--muted);
+}
+
+/* CONFETTI */
+
+.confetti-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 100;
+}
+
+.confetti-piece {
+    position: absolute;
+    top: -20px;
+    animation: confettiFall 3.5s linear forwards;
+}
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-18px) rotate(12deg);
+    }
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 0.6;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 750px) {
+    .section {
+        padding: 80px 6%;
+    }
+
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .flip-card {
+        height: 230px;
+    }
+
+    .card-front,
+    .card-back {
+        padding: 15px;
+    }
+
+    .card-back h3 {
+        font-size: 20px;
+    }
+
+    .card-back p {
+        font-size: 11px;
+    }
+
+    .scrapbook {
+        gap: 15px;
+        padding: 25px 12px;
+    }
+
+    .sticker {
+        width: 115px;
+        min-height: 110px;
+    }
+
+    .letter-message {
+        padding: 28px 22px;
+    }
+}
+
+@media (max-width: 420px) {
+    .cards-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .flip-card {
+        height: 205px;
+    }
+
+    .card-front h3 {
+        font-size: 28px;
+    }
+
+    .card-icon {
+        font-size: 29px;
+    }
+
+    .top-label,
+    .small-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .scrapbook-note {
+        width: 210px;
+    }
+}

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A World For Shiza ♡</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="floating-decor decor-one">✿</div>
+    <div class="floating-decor decor-two">✦</div>
+    <div class="floating-decor decor-three">♡</div>
+    <div class="floating-decor decor-four">✿</div>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="top-label">A LITTLE SOMETHING FOR SOMEONE SPECIAL</span>
+
+            <div class="hero-star">✦</div>
+
+            <h1>HEY, <span>SHIZA!</span></h1>
+
+            <p class="hero-description">
+                Today is all about celebrating you.
+                Your smile, your energy, and all the little things
+                that make you wonderfully YOU.
+            </p>
+
+            <div class="birthday-tag">IT'S YOUR DAY! ♡</div>
+
+            <button class="main-button" onclick="scrollToSection('cards')">
+                LET'S CELEBRATE <span>↓</span>
+            </button>
+
+            <div class="hero-bottom">MADE WITH A WHOLE LOT OF LOVE ♡</div>
+        </div>
+    </section>
+
+
+    <!-- COMPLIMENT CARDS -->
+    <section class="section cards-section" id="cards">
+        <div class="section-heading">
+            <span class="small-label">A FEW LITTLE REMINDERS</span>
+            <h2>Things about <span>you</span></h2>
+            <p>Tap each card. Yes, every single one. ♡</p>
+        </div>
+
+        <div class="cards-grid">
+
+            <div class="flip-card" onclick="flipCard(this)">
+                <div class="flip-card-inner">
+                    <div class="card-front card-pink">
+                        <span class="card-icon">🌷</span>
+                        <h3>01</h3>
+                        <p>YOUR SOUL</p>
+                        <span class="tap-text">tap to reveal ↗</span>
+                    </div>
+                    <div class="card-back card-pink">
+                        <span class="card-icon">♡</span>
+                        <h3>A beautiful soul</h3>
+                        <p>There is something special about the way you are. Never lose that.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="flipCard(this)">
+                <div class="flip-card-inner">
+                    <div class="card-front card-blue">
+                        <span class="card-icon">☀️</span>
+                        <h3>02</h3>
+                        <p>YOUR ENERGY</p>
+                        <span class="tap-text">tap to reveal ↗</span>
+                    </div>
+                    <div class="card-back card-blue">
+                        <span class="card-icon">✨</span>
+                        <h3>Pure sunshine</h3>
+                        <p>Your bubbly energy has a way of making ordinary moments feel special.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="flipCard(this)">
+                <div class="flip-card-inner">
+                    <div class="card-front card-yellow">
+                        <span class="card-icon">⭐</span>
+                        <h3>03</h3>
+                        <p>YOUR MAGIC</p>
+                        <span class="tap-text">tap to reveal ↗</span>
+                    </div>
+                    <div class="card-back card-yellow">
+                        <span class="card-icon">🌟</span>
+                        <h3>Your little magic</h3>
+                        <p>You don't have to do anything extra to be someone worth celebrating.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="flipCard(this)">
+                <div class="flip-card-inner">
+                    <div class="card-front card-green">
+                        <span class="card-icon">🦋</span>
+                        <h3>04</h3>
+                        <p>YOUR JOURNEY</p>
+                        <span class="tap-text">tap to reveal ↗</span>
+                    </div>
+                    <div class="card-back card-green">
+                        <span class="card-icon">🌈</span>
+                        <h3>More adventures</h3>
+                        <p>May life bring you beautiful surprises, new places and unforgettable memories.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="flipCard(this)">
+                <div class="flip-card-inner">
+                    <div class="card-front card-purple">
+                        <span class="card-icon">💌</span>
+                        <h3>05</h3>
+                        <p>A REMINDER</p>
+                        <span class="tap-text">tap to reveal ↗</span>
+                    </div>
+                    <div class="card-back card-purple">
+                        <span class="card-icon">♡</span>
+                        <h3>Don't forget</h3>
+                        <p>You deserve the same kindness, love and happiness that you give to others.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="flipCard(this)">
+                <div class="flip-card-inner">
+                    <div class="card-front card-coral">
+                        <span class="card-icon">🎀</span>
+                        <h3>06</h3>
+                        <p>YOUR NEXT CHAPTER</p>
+                        <span class="tap-text">tap to reveal ↗</span>
+                    </div>
+                    <div class="card-back card-coral">
+                        <span class="card-icon">🥂</span>
+                        <h3>It's your time</h3>
+                        <p>Here's to growing, glowing and becoming everything you dream of being.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- REMINDER SECTION -->
+    <section class="reminder-section">
+        <div class="reminder-content">
+            <span class="small-label">JUST IN CASE YOU FORGET</span>
+            <h2>You make the world a little <span>brighter.</span></h2>
+            <p>
+                Keep smiling that smile, keep being your bubbly self,
+                and never think you need to change the little things
+                that make you who you are.
+            </p>
+            <div class="reminder-decoration">♡ ✦ ♡</div>
+        </div>
+    </section>
+
+
+    <!-- STICKER SCRAPBOOK -->
+    <section class="section scrapbook-section">
+        <div class="section-heading">
+            <span class="small-label">A COLLECTION OF HAPPY THINGS</span>
+            <h2>A little wall of <span>happiness</span></h2>
+            <p>Because your personality deserves its own scrapbook.</p>
+        </div>
+
+        <div class="scrapbook">
+
+            <div class="sticker sticker-cat">
+                <span>🐱</span>
+                <p>certified cutie</p>
+            </div>
+
+            <div class="sticker sticker-flower">
+                <span>🌷</span>
+                <p>good vibes only</p>
+            </div>
+
+            <div class="sticker sticker-sun">
+                <span>☀️</span>
+                <p>pure sunshine</p>
+            </div>
+
+            <div class="sticker sticker-bow">
+                <span>🎀</span>
+                <p>the sweetest</p>
+            </div>
+
+            <div class="sticker sticker-star">
+                <span>⭐</span>
+                <p>little star</p>
+            </div>
+
+            <div class="sticker sticker-rainbow">
+                <span>🌈</span>
+                <p>happy energy</p>
+            </div>
+
+            <div class="sticker sticker-teddy">
+                <span>🧸</span>
+                <p>sending hugs</p>
+            </div>
+
+            <div class="sticker sticker-heart">
+                <span>💗</span>
+                <p>lots of love</p>
+            </div>
+
+            <div class="scrapbook-note">
+                <span>DEAR SHIZA,</span>
+                <p>
+                    Never stop being the girl who brings her own
+                    sunshine wherever she goes.
+                </p>
+                <strong>YOU'RE A WHOLE VIBE ♡</strong>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- GIFT SECTION -->
+    <section class="gift-section">
+        <div class="gift-content">
+            <span class="small-label">WAIT... THERE'S MORE</span>
+            <h2>A little gift for <span>you</span></h2>
+            <p>Something is waiting. Go on, open it!</p>
+
+            <button class="gift-button" id="giftButton" onclick="openGift()">
+                <span class="gift-box" id="giftBox">🎁</span>
+                <span class="gift-instruction">TAP TO OPEN</span>
+            </button>
+
+            <div class="gift-message" id="giftMessage">
+                <span>🎉</span>
+                <h3>Surprise, Shiza!</h3>
+                <p>
+                    Your gift is a reminder that you deserve all the
+                    beautiful things life has to offer. Keep shining!
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- LETTER SECTION -->
+    <section class="letter-section">
+        <div class="section-heading">
+            <span class="small-label">A LITTLE NOTE FROM ME</span>
+            <h2>One last <span>thing...</span></h2>
+            <p>There's a letter with your name on it.</p>
+        </div>
+
+        <div class="envelope-area">
+            <div class="envelope" id="envelope" onclick="openLetter()">
+                <div class="envelope-flap"></div>
+                <div class="envelope-letter">
+                    <span>FOR SHIZA ♡</span>
+                </div>
+                <div class="envelope-front">
+                    <span>💌</span>
+                </div>
+            </div>
+
+            <p class="envelope-hint" id="envelopeHint">TAP THE ENVELOPE TO OPEN</p>
+        </div>
+
+        <div class="letter-message" id="letterMessage">
+            <span class="letter-heart">♡</span>
+            <h3>Dear Shiza,</h3>
+
+            <p>
+                Happiest birthday to you! I hope this new chapter
+                brings you so much happiness, love, success and
+                countless reasons to smile.
+            </p>
+
+            <p>
+                Keep that bubbly personality, that positive energy
+                and that beautiful way of looking at life. Never
+                stop being yourself, because that's what makes you
+                so special.
+            </p>
+
+            <p>
+                I hope you get everything your heart wishes for.
+                May this year be full of little surprises,
+                big achievements and moments you'll remember forever.
+            </p>
+
+            <strong>Lots of love, always. ♡</strong>
+        </div>
+    </section>
+
+
+    <!-- FINAL SECTION -->
+    <section class="final-section">
+        <div class="final-content">
+            <div class="final-sparkles">✦ ✧ ✦</div>
+            <span class="small-label">AND FINALLY...</span>
+
+            <h1>HAPPY<br><span>BIRTHDAY</span><br>SHIZA!</h1>
+
+            <p>
+                Keep glowing. Keep laughing. Keep being YOU.
+                The world needs more of your kind of happiness.
+            </p>
+
+            <div class="final-hearts">♡ ♡ ♡</div>
+
+            <button class="main-button" onclick="celebrate()">
+                ONE MORE CELEBRATION! 🎉
+            </button>
+
+            <div class="final-footer">MADE JUST FOR YOU · WITH LOVE ♡</div>
+        </div>
+    </section>
+
+    <div class="confetti-container" id="confettiContainer"></div>
+
+</body>
+</html>
